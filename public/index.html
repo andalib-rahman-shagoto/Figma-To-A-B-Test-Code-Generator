@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Figma A/B Variation Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f6f6f6;
+      color: #111;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.5;
+    }
+
+    form {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      margin-top: 24px;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 14px 20px;
+      border: none;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    button:hover {
+      background: #333;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #777;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Figma A/B Variation Generator</h1>
+  <p>
+    Paste a Figma frame link and token. The app will fetch the frame, send the design data to Gemini,
+    and generate an A/B test variation ZIP.
+  </p>
+
+  <form action="/generate" method="POST">
+    <label>Figma Access Token</label>
+    <input name="figmaToken" type="password" required>
+    <div class="hint">Used only for this request. Do not share this token publicly.</div>
+
+    <label>Figma Frame Link</label>
+    <input name="figmaFrameUrl" type="text" required>
+    <div class="hint">E.g. https://www.figma.com/design/abc123/My-Design?node-id=1234567890</div>
+
+    <label>Experiment Name</label>
+    <input name="experimentName" type="text" required>
+    <div class="hint">E.g. cre-t-05, bm-pdp-rating</div>
+
+    <label>Variation Letter</label>
+    <input name="variation" type="text" required>
+    <div class="hint">E.g. A or B</div>
+
+    <label>Target Page URL</label>
+    <input name="targetUrl" type="text" required>
+    <div class="hint">E.g. https://targeturl.com/</div>
+
+    <label>Target Selector</label>
+    <input name="targetSelector" type="text" placeholder="#hero #ab-headline" required>
+    <div class="hint">This is the existing live-page element where the variation should be applied or the test trigger point.</div>
+
+    <button type="submit">Generate ZIP</button>
+  </form>
+</body>
+</html>
