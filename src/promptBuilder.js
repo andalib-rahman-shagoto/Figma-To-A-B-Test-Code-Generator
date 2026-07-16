@@ -1,4 +1,5 @@
 function buildGeminiPrompt(input) {
+	console.log(">> Building Gemini prompt with input");
   const {
     experimentName,
     experimentSlug,

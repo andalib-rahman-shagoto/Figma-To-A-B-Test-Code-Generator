@@ -1,4 +1,5 @@
 async function generateVariationCodeWithGemini({ prompt, imageBuffer, mimeType = "image/png" }) {
+  console.log(">> Generating variation code with Gemini");
   const apiKey = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 

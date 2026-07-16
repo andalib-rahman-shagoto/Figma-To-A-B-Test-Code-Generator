@@ -1,4 +1,5 @@
 function parseFigmaFrameUrl(figmaUrl) {
+  console.log(">> Parsing Figma frame URL");
   if (!figmaUrl) {
     throw new Error("Figma URL is required.");
   }
@@ -34,6 +35,7 @@ function parseFigmaFrameUrl(figmaUrl) {
 }
 
 function slugify(value) {
+  console.log(">> Slugifying value");
   const slug = String(value || "")
     .toLowerCase()
     .trim()

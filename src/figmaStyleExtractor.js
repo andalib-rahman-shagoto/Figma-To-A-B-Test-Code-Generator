@@ -1,4 +1,5 @@
 function extractFigmaStyleData(documentNode) {
+  console.log(">> Extracting Figma style data from document node");
   if (!documentNode) {
     throw new Error("Missing Figma document node.");
   }
@@ -39,6 +40,7 @@ function extractFigmaStyleData(documentNode) {
 }
 
 function extractImageAssets(documentNode) {
+  console.log(">> Extracting image assets from document node");
   const allNodes = flattenNodes(documentNode).filter(function (node) {
     return node.visible !== false;
   });
@@ -74,6 +76,7 @@ function extractImageAssets(documentNode) {
 }
 
 function makeAssetFileName(nodeName, nodeId, fillIndex) {
+  console.log(">> Generating asset file name for node");
   const safeName = String(nodeName || "image")
     .toLowerCase()
     .trim()
@@ -102,6 +105,7 @@ function flattenNodes(node, result = []) {
 }
 
 function extractNodeData(node, frameBox, index) {
+  console.log(">> Extracting node data for node");
   const supportedTypes = [
     "TEXT",
     "RECTANGLE",
@@ -131,6 +135,7 @@ function extractNodeData(node, frameBox, index) {
 }
 
 function extractNodeCss(node, frameBox, isFrameRoot) {
+  console.log(">> Extracting CSS for node");
   const box = node.absoluteBoundingBox || {};
   const relative = getRelativeBox(box, frameBox);
 
@@ -188,6 +193,7 @@ function extractNodeCss(node, frameBox, isFrameRoot) {
 }
 
 function extractTextCss(node) {
+  console.log(">> Extracting text CSS for node");
   const style = node.style || {};
   const css = {};
 
@@ -209,6 +215,7 @@ function extractTextCss(node) {
 }
 
 function extractLayoutCss(node) {
+  console.log(">> Extracting layout CSS for node");
   const css = {};
 
   css.display = "flex";
@@ -246,6 +253,7 @@ function extractLayoutCss(node) {
 }
 
 function mapFigmaAxisAlign(value) {
+  console.log(">> Mapping Figma axis align value to CSS");
   const map = {
     MIN: "flex-start",
     CENTER: "center",
@@ -257,6 +265,7 @@ function mapFigmaAxisAlign(value) {
 }
 
 function getRelativeBox(box, frameBox) {
+  console.log(">> Calculating relative box position and size");
   if (!box || !frameBox || !frameBox.width || !frameBox.height) {
     return null;
   }
@@ -270,6 +279,7 @@ function getRelativeBox(box, frameBox) {
 }
 
 function getSolidFill(node) {
+  console.log(">> Getting solid fill color for node");
   if (!node.fills || !Array.isArray(node.fills)) {
     return null;
   }
@@ -284,6 +294,7 @@ function getSolidFill(node) {
 }
 
 function getStroke(node) {
+  console.log(">> Getting stroke for node");
   if (!node.strokes || !Array.isArray(node.strokes)) {
     return null;
   }
@@ -301,6 +312,7 @@ function getStroke(node) {
 }
 
 function getShadow(effects) {
+  console.log(">> Getting shadow effect for node");
   const shadow = effects.find(function (effect) {
     return effect.type === "DROP_SHADOW" && effect.visible !== false;
   });
@@ -316,6 +328,7 @@ function getShadow(effects) {
 }
 
 function rgbaToCss(color, opacity = 1) {
+  console.log(">> Converting RGBA to CSS color");
   if (!color) return null;
 
   const r = Math.round((color.r || 0) * 255);
@@ -327,6 +340,7 @@ function rgbaToCss(color, opacity = 1) {
 }
 
 function round(value) {
+  console.log(">> Rounding value to two decimal places");
   if (value == null || Number.isNaN(Number(value))) return value;
   return Math.round(Number(value) * 100) / 100;
 }

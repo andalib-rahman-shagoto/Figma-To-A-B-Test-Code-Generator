@@ -62,10 +62,205 @@
       background: #333;
     }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .hint {
       font-size: 13px;
       color: #777;
       margin-top: 6px;
+    }
+
+    .progress-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .progress-overlay.is-active {
+      display: flex;
+    }
+
+    .progress-modal {
+      width: min(520px, 100%);
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.24);
+      padding: 28px;
+    }
+
+    .progress-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #e5e5e5;
+      border-top-color: #111;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .spinner.is-hidden {
+      display: none;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .progress-header h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .progress-header p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: #eee;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: #111;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-percent {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .current-step {
+      padding: 16px;
+      border-radius: 12px;
+      background: #f7f7f7;
+      margin-bottom: 18px;
+    }
+
+    .current-step-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .current-step-message {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ddd;
+      flex: 0 0 auto;
+    }
+
+    .step-item.is-active {
+      color: #111;
+      font-weight: 700;
+    }
+
+    .step-item.is-active .step-dot {
+      background: #111;
+    }
+
+    .step-item.is-done {
+      color: #333;
+    }
+
+    .step-item.is-done .step-dot {
+      background: #24a148;
+    }
+
+    .progress-error {
+      display: none;
+      padding: 14px;
+      border-radius: 10px;
+      background: #fdecec;
+      color: #9f1c1c;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+
+    .progress-error.is-active {
+      display: block;
+    }
+
+    .progress-success {
+      display: none;
+      padding: 14px;
+      border-radius: 10px;
+      background: #e9f8ed;
+      color: #176b2c;
+      font-weight: 700;
+      margin-top: 16px;
+    }
+
+    .progress-success.is-active {
+      display: block;
+    }
+
+    .progress-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .secondary-button {
+      display: none;
+      background: #f1f1f1;
+      color: #111;
+    }
+
+    .secondary-button:hover {
+      background: #e4e4e4;
+    }
+
+    .secondary-button.is-active {
+      display: inline-flex;
     }
   </style>
 </head>
@@ -76,32 +271,64 @@
     and generate an A/B test variation ZIP.
   </p>
 
-  <form action="/generate" method="POST">
+  <form id="generateForm">
     <label>Figma Access Token</label>
     <input name="figmaToken" type="password" required>
     <div class="hint">Used only for this request. Do not share this token publicly.</div>
 
     <label>Figma Frame Link</label>
     <input name="figmaFrameUrl" type="text" required>
-    <div class="hint">E.g. https://www.figma.com/design/abc123/My-Design?node-id=1234567890</div>
 
     <label>Experiment Name</label>
     <input name="experimentName" type="text" required>
-    <div class="hint">E.g. cre-t-05, bm-pdp-rating</div>
 
     <label>Variation Letter</label>
     <input name="variation" type="text" required>
-    <div class="hint">E.g. A or B</div>
 
     <label>Target Page URL</label>
     <input name="targetUrl" type="text" required>
-    <div class="hint">E.g. https://targeturl.com/</div>
 
     <label>Target Selector</label>
-    <input name="targetSelector" type="text" placeholder="#hero #ab-headline" required>
-    <div class="hint">This is the existing live-page element where the variation should be applied or the test trigger point.</div>
+    <input name="targetSelector" type="text" required>
 
-    <button type="submit">Generate ZIP</button>
+    <button id="generateButton" type="submit">Generate ZIP</button>
   </form>
+
+  <div id="progressOverlay" class="progress-overlay">
+    <div class="progress-modal">
+      <div class="progress-header">
+        <div id="progressSpinner" class="spinner"></div>
+        <h2 id="progressHeading">Generating variation ZIP</h2>
+        <p id="progressSubheading">Please keep this page open.</p>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div id="progressPercent" class="progress-percent">0%</div>
+
+      <div class="current-step">
+        <div id="currentStepTitle" class="current-step-title">Starting...</div>
+        <p id="currentStepMessage" class="current-step-message">Preparing generation process...</p>
+      </div>
+
+      <div id="stepList" class="step-list"></div>
+
+      <div id="progressSuccess" class="progress-success">
+        ZIP generated successfully. Download will start now.
+      </div>
+
+      <div id="progressError" class="progress-error"></div>
+
+      <div class="progress-footer">
+        <button id="closeProgressButton" class="secondary-button" type="button">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
 </body>
 </html>

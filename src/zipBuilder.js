@@ -9,6 +9,7 @@ async function buildVariationZip({
   frameImageBuffer,
   childAssetFiles = []
 }) {
+  console.log(">> Building variation zip");
   const zip = new JSZip();
 
   const root = zip.folder(experimentSlug);
@@ -41,6 +42,7 @@ async function buildVariationZip({
 }
 
 function generateVariationJson({ variation, targetUrl }) {
+  console.log(">> Generating variation JSON");
   const data = {
     files: [
       `./variation${variation}/variation.css`,

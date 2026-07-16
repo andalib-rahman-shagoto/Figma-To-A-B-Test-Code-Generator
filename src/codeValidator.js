@@ -1,4 +1,5 @@
 function validateGeminiCode(rawGeminiResponse, options) {
+  console.log(">> Validating Gemini code");
   const cleanResponse = stripCodeFences(rawGeminiResponse);
 
   let parsed;
@@ -39,6 +40,7 @@ function validateGeminiCode(rawGeminiResponse, options) {
 }
 
 function stripCodeFences(value) {
+  console.log(">> Stripping code fences from value");
   return String(value || "")
     .replace(/^```(?:json|js|javascript|css)?/i, "")
     .replace(/```$/i, "")
