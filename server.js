@@ -91,6 +91,10 @@ function finishJob(jobId) {
   });
 
   job.clients = [];
+
+  setTimeout(function () {
+    jobs.delete(jobId);
+  }, 10 * 60 * 1000);
 }
 
 app.post("/generate/start", function (req, res) {
@@ -425,6 +429,7 @@ async function runGeneration(jobId, body) {
       targetUrl,
       variationJS: generatedCode.variationJS,
       variationCSS: generatedCode.variationCSS,
+      figmaStyleData,
       frameImageBuffer,
       childAssetFiles
     });

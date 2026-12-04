@@ -6,6 +6,7 @@ async function buildVariationZip({
   targetUrl,
   variationJS,
   variationCSS,
+  figmaStyleData,
   frameImageBuffer,
   childAssetFiles = []
 }) {
@@ -14,6 +15,11 @@ async function buildVariationZip({
 
   const root = zip.folder(experimentSlug);
   const variationFolderName = `variation${variation}`;
+
+  root.file(
+    "figma-node-styles.json",
+    JSON.stringify(figmaStyleData, null, 2)
+  );
 
   root.file(`v${variation}.json`, generateVariationJson({
     variation,
